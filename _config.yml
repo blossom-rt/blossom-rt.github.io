@@ -192,6 +192,7 @@ exclude:
   - package.json*
   - Rakefile
   - README
+  - README.md
   - scripts
   - talkmap.ipynb
   - talkmap.py
