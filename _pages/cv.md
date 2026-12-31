@@ -38,11 +38,11 @@ Research & Selected Projects
   * [Details](/portfolio/kg-intelligent-tutoring-system/) · [Code](https://github.com/blossom-rt/kg-intelligent-tutoring-system)
 
 * **Spring 2026: Oil & Gas Pipeline Corrosion Defect Detection**
-  * Benchmarked 5 classical ML classifiers (SVM, Gradient Boosting, Random Forest, KNN, Decision Tree) against Deep MLP and TabNet on 10,292 oil-well production records (8 features), with RBF-SVM achieving 97.47% accuracy and Deep MLP achieving 96.34% (0.9886 ROC-AUC).
+  * Benchmarked 5 classical ML classifiers (SVM, Gradient Boosting, Random Forest, KNN, Decision Tree) against Deep MLP and TabNet on 10,292 synthetic/augmented oil-well records (8 features, leakage-free train-only scaling), with RBF-SVM achieving 97.47% accuracy and Deep MLP achieving 96.18% (0.9885 ROC-AUC).
   * [Details](/portfolio/oil-gas-pipeline-corrosion-detection-ml/) · [Code](https://github.com/blossom-rt/oil-gas-pipeline-corrosion-detection-ml)
 
 * **Additional Coursework Projects**
-  * Book Management System (Spring Boot 3 + MyBatis-Plus + MySQL + Vue 3), Machine Learning Course Experiments (classical ML + 99.58% MNIST PyTorch CNN + Flask demo), Oilfield Workover Cost System (SQL Server + .NET 10 Web API + Vue 3 + ECharts), and Data Structures & Algorithms Practice (29 standalone C programs across 8 modules: IDA\*, Bidirectional A\*, Q-Learning, Simulated Annealing, and Dijkstra). See [Projects](/portfolio/).
+  * Book Management System (Spring Boot 3 + MyBatis-Plus + MySQL + Vue 3), Machine Learning Course Experiments (classical ML baseline shared with pipeline project + 99.41% blind-test MNIST PyTorch CNN + Flask demo), Oilfield Workover Cost System (SQL Server + .NET 10 Web API + Vue 3 + ECharts), and Data Structures & Algorithms Practice (29 standalone C programs across 8 modules: IDA\*, Bidirectional A\*, Q-Learning, Simulated Annealing, and Dijkstra). See [Projects](/portfolio/).
 
 Honors & Awards
 ======
