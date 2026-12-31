@@ -1,0 +1,44 @@
+{% include base_path %}
+{% assign card_post = include.post | default: post %}
+{% assign card_variant = include.variant | default: "archive" %}
+{% assign card_title_plain = card_post.title | strip_html | strip_newlines | strip %}
+{% assign card_teaser = card_post.teaser | default: card_post.header.teaser %}
+{% if card_teaser and card_teaser != "" %}
+{% assign card_teaser_first = card_teaser | slice: 0 %}
+{% if card_teaser contains "://" %}
+{% assign card_teaser_url = card_teaser %}
+{% elsif card_teaser_first == "/" %}
+{% assign card_teaser_url = card_teaser | prepend: base_path %}
+{% else %}
+{% assign card_teaser_url = card_teaser | prepend: "/images/" | prepend: base_path %}
+{% endif %}
+{% else %}
+{% assign card_teaser_url = nil %}
+{% endif %}
+{% assign card_teaser_alt = card_post.teaser_alt | default: card_title_plain | strip_html | strip_newlines | escape_once %}
+<article class="project-card project-card--{{ card_variant }}{% unless card_teaser_url %} project-card--no-media{% endunless %}" itemscope itemtype="http://schema.org/CreativeWork">
+{% if card_teaser_url %}
+  <a class="project-card__media" href="{{ base_path }}{{ card_post.url }}" aria-label="View details for {{ card_title_plain | escape_once }}"><img src="{{ card_teaser_url }}" alt="{{ card_teaser_alt }}" loading="lazy" decoding="async"></a>
+{% endif %}
+  <div class="project-card__body">
+{% if card_post.period %}
+    <div class="project-card__meta">{{ card_post.period | escape_once }}</div>
+{% endif %}
+    <h3 class="project-card__title" itemprop="headline"><a href="{{ base_path }}{{ card_post.url }}" rel="permalink">{{ card_title_plain | escape_once }}</a></h3>
+{% if card_post.highlight %}
+    <div class="project-card__highlight">{{ card_post.highlight | escape_once }}</div>
+{% endif %}
+{% if card_post.excerpt %}
+    <p class="project-card__excerpt" itemprop="description">{{ card_post.excerpt | strip_html | strip_newlines | strip | escape_once }}</p>
+{% endif %}
+{% if card_post.tags and card_post.tags.size > 0 %}
+    <ul class="project-card__tags" aria-label="Project technologies and methods">{% for tag in card_post.tags %}<li class="project-card__tag">{{ tag | escape_once }}</li>{% endfor %}</ul>
+{% endif %}
+    <div class="project-card__actions">
+      <a class="project-card__btn project-card__btn--primary" href="{{ base_path }}{{ card_post.url }}" rel="permalink"><i class="fas fa-file-alt" aria-hidden="true"></i><span>Details</span></a>
+{% if card_post.repo %}
+      <a class="project-card__btn" href="{{ card_post.repo }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i><span>Code</span></a>
+{% endif %}
+    </div>
+  </div>
+</article>

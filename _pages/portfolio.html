@@ -1,14 +1,95 @@
 ---
 layout: archive
-title: "Portfolio"
+title: "Projects"
 permalink: /portfolio/
 author_profile: true
 ---
 
 {% include base_path %}
 
+{% assign sorted_portfolio = site.portfolio | sort: "order" %}
+{% assign research_projects = sorted_portfolio | where: "category", "research" %}
+{% assign systems_projects = sorted_portfolio | where: "category", "systems" %}
+{% assign coursework_projects = sorted_portfolio | where: "category", "coursework" %}
 
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
-{% endfor %}
+{% assign has_categories = false %}
+{% if research_projects.size > 0 or systems_projects.size > 0 or coursework_projects.size > 0 %}
+  {% assign has_categories = true %}
+{% endif %}
 
+<p class="portfolio-intro">
+  Selected research studies, full-stack engineering systems, and foundational coursework implementations. Click any project title or <strong>Details</strong> for methodology, results, and visual highlights.
+</p>
+
+{% if has_categories %}
+  <nav class="portfolio-nav" aria-label="Project categories">
+    {% if research_projects.size > 0 %}
+      <a class="portfolio-nav__pill" href="#research-modeling">Research &amp; Modeling <span class="portfolio-nav__count">({{ research_projects.size }})</span></a>
+    {% endif %}
+    {% if systems_projects.size > 0 %}
+      <a class="portfolio-nav__pill" href="#systems-engineering">Full-Stack &amp; Engineering Systems <span class="portfolio-nav__count">({{ systems_projects.size }})</span></a>
+    {% endif %}
+    {% if coursework_projects.size > 0 %}
+      <a class="portfolio-nav__pill" href="#coursework-foundations">Coursework &amp; Foundations <span class="portfolio-nav__count">({{ coursework_projects.size }})</span></a>
+    {% endif %}
+  </nav>
+
+  {% if research_projects.size > 0 %}
+    <section class="portfolio-section" aria-labelledby="research-modeling">
+      <h2 id="research-modeling" class="portfolio-section__title">Research &amp; Modeling</h2>
+      <div class="project-list">
+        {% for post in research_projects %}
+          {% include project-card.html post=post variant="archive" %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if systems_projects.size > 0 %}
+    <section class="portfolio-section" aria-labelledby="systems-engineering">
+      <h2 id="systems-engineering" class="portfolio-section__title">Full-Stack &amp; Engineering Systems</h2>
+      <div class="project-list">
+        {% for post in systems_projects %}
+          {% include project-card.html post=post variant="archive" %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if coursework_projects.size > 0 %}
+    <section class="portfolio-section" aria-labelledby="coursework-foundations">
+      <h2 id="coursework-foundations" class="portfolio-section__title">Coursework &amp; Foundations</h2>
+      <div class="project-list">
+        {% for post in coursework_projects %}
+          {% include project-card.html post=post variant="archive" %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% assign other_count = 0 %}
+  {% for post in sorted_portfolio %}
+    {% unless post.category == "research" or post.category == "systems" or post.category == "coursework" %}
+      {% assign other_count = other_count | plus: 1 %}
+    {% endunless %}
+  {% endfor %}
+
+  {% if other_count > 0 %}
+    <section class="portfolio-section" aria-labelledby="other-projects">
+      <h2 id="other-projects" class="portfolio-section__title">Other Projects</h2>
+      <div class="project-list">
+        {% for post in sorted_portfolio %}
+          {% unless post.category == "research" or post.category == "systems" or post.category == "coursework" %}
+            {% include project-card.html post=post variant="archive" %}
+          {% endunless %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% else %}
+  <div class="project-list">
+    {% for post in sorted_portfolio %}
+      {% include project-card.html post=post variant="archive" %}
+    {% endfor %}
+  </div>
+{% endif %}
